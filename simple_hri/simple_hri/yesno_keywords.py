@@ -125,7 +125,7 @@ class YesNoServiceLocal(Node):
             )
             
             # The previous substring check took "UNKNOWN" (it contains "NO") as NO
-            return prompts.parse_yesno(completion.choices[0].message.content)
+            return prompts.parse_yesno(completion.choices[0].message.content, text)
             
         except Exception as e:
             self.get_logger().warn(f"⚠️ LLM inference failed: {e}. Using fallback detection.")

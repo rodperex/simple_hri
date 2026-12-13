@@ -18,6 +18,7 @@ import os
 import re
 
 from ament_index_python import get_package_share_directory
+from simple_hri import spoken_numbers
 import yaml
 
 # Default prompts file (in params/): system prompt and user message of each service
@@ -82,23 +83,43 @@ def clean_answer(answer):
     return answer.strip().strip('"\'`').strip()
 
 
-def clean_extracted(answer):
-    """Clean an Extract answer: NONE if the model returned nothing."""
+def clean_extracted(answer, interest='', text=''):
+    """
+    Clean an Extract answer: NONE if the model returned nothing; numbers always as digits.
+
+    interest and text are the category and the sentence of the request: if the category asks
+    for a number, the answer is only the number (see spoken_numbers.normalize_extracted).
+    """
     answer = clean_answer(answer)
     if not answer or answer.upper().startswith('NONE'):
-        return 'NONE'
-    # One value per line or with spaces after ';' -> 'a;b'
-    values = [v.strip() for v in re.split(r'[;\n]', answer) if v.strip()]
-    return ';'.join(values)
+        answer = 'NONE'
+    else:
+        # One value per line or with spaces after ';' -> 'a;b'
+        answer = ';'.join(v.strip() for v in re.split(r'[;\n]', answer) if v.strip())
+    return spoken_numbers.normalize_extracted(answer, interest, text)
 
 
-def parse_yesno(answer):
-    """Map a Yes/No answer of a model to YES, NO or UNKNOWN."""
+# An answer that opens with a bare yes or no ("No, thank you", "Yes.", "no"): the person said it
+LEADING_YESNO = re.compile(
+    r'^\s*(yes|yeah|yep|no|nope|s[ií])\s*([,.;!]|$)', re.IGNORECASE)
+
+
+def parse_yesno(answer, text=''):
+    """
+    Map a Yes/No answer of a model to YES, NO or UNKNOWN.
+
+    text is what the person said: if the model doubts (UNKNOWN) but the answer opens with a bare
+    "yes" or "no" ("No, not now", "Yes."), that word decides. "No sé" or "no idea" do not open
+    with a bare "no" (no comma or full stop after it), so the model still decides them.
+    """
     word = re.sub(r'[^A-ZÁÉÍÓÚÑ]', ' ', clean_answer(answer).upper()).split()
-    if not word:
-        return 'UNKNOWN'
-    if word[0] in ('YES', 'SÍ', 'SI'):
-        return 'YES'
-    if word[0] == 'NO':
-        return 'NO'
-    return 'UNKNOWN'
+    result = 'UNKNOWN'
+    if word and word[0] in ('YES', 'SÍ', 'SI'):
+        result = 'YES'
+    elif word and word[0] == 'NO':
+        result = 'NO'
+    if result == 'UNKNOWN' and text:
+        lead = LEADING_YESNO.match(text)
+        if lead:
+            result = 'NO' if lead.group(1).lower() in ('no', 'nope') else 'YES'
+    return result

@@ -67,7 +67,8 @@ class ExtractServiceOllama(Node):
 
         prompt_user = self.prompt.user(interest=request.interest, text=request.text)
         try:
-            extracted = prompts.clean_extracted(self.llm.chat(self.system_prompt, prompt_user))
+            extracted = prompts.clean_extracted(
+                self.llm.chat(self.system_prompt, prompt_user), request.interest, request.text)
         except Exception as e:
             self.get_logger().error(f'❌ Ollama request failed: {e}')
             response.result = f'ERROR: {e}'

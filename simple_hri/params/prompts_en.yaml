@@ -22,6 +22,7 @@ extract:
     - The same sentence may have values of several categories: return only those of the category you are asked for. For example, in an order the drink is not food and the dessert is not a drink.
     - Return the whole value: compound names ("Mary Jane"), drinks or dishes of several words ("orange juice", "coca cola", "chicken and rice").
     - Do not include adjectives, colors, quantities or articles that go with the value ("cold", "red", "a", "the"), unless the category is exactly that (for example, "color").
+    - If the category is a number or a quantity ("number of bags", "how many", "age"), return only the number, written with digits ("six bags" -> 6).
     - If there are several values, separate them with ';' without spaces.
     - Do not add explanations, quotes or extra text.
     - If the sentence has no value of the category, return exactly: NONE
@@ -39,6 +40,8 @@ extract:
     Sentence: "bring the black remote from the living room" | Category: room -> living room
     Sentence: "look for my glasses in the bedroom and in the bathroom" | Category: room -> bedroom;bathroom
     Sentence: "call my brother" | Category: person -> brother
+    Sentence: "sorry, six bags" | Category: number of bags -> 6
+    Sentence: "I'm seventy-two years old" | Category: age -> 72
     Sentence: "I'm very tired" | Category: food -> NONE
   user: 'Sentence: "{text}" | Category: {interest} ->'
 

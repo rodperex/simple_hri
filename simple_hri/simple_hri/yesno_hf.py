@@ -75,7 +75,8 @@ class YesNoHF(Node):
             response.result = f'ERROR: {e}'
             return response
 
-        result = prompts.parse_yesno(completion.choices[0].message.content)
+        result = prompts.parse_yesno(
+            completion.choices[0].message.content, request.text)
         self.get_logger().info(f'✅ Result: {result}')
         self.pub.publish(String(data=result))
         response.result = result

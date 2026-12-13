@@ -69,7 +69,7 @@ class ExtractService(Node):
                 stream=False
             )
 
-            return prompts.clean_extracted(response.choices[0].message.content)
+            return prompts.clean_extracted(response.choices[0].message.content, interest, text)
             
         except Exception as e:
             self.get_logger().error(f"Error llamando a Hugging Face API: {e}")

@@ -66,7 +66,7 @@ class ExtractService(Node):
             ],
         )
 
-        return prompts.clean_extracted(response.output_text)
+        return prompts.clean_extracted(response.output_text, interest, text)
 
     def extract_callback(self, sRequest, sResponse):
         if not sRequest.interest:

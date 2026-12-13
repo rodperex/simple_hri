@@ -70,7 +70,7 @@ class YesNoServiceOllama(Node):
             response.result = f'ERROR: {e}'
             return response
 
-        result = prompts.parse_yesno(answer)
+        result = prompts.parse_yesno(answer, request.text)
 
         self.get_logger().info(f'✅ Result: {result} (model answered "{answer}")')
         self.pub.publish(String(data=result))

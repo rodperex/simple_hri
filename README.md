@@ -18,9 +18,12 @@ interface, so a client works with any of them. A single launch file starts them:
 - **TTS** (action): synthesizes a text and plays it (or sends it to another device). Engines: local
   `facebook/mms-tts-*` models, local Piper voices or Google Cloud.
 - **Extract** (service): given a text and an *interest* (e.g. "bebida"), returns only the relevant
-  words. Engines: local LLM, Ollama, Hugging Face or OpenAI.
+  words. Engines: local LLM, Ollama, Hugging Face or OpenAI. Numbers always come as digits
+  ("six bags" -> "6 bags"); if the interest asks for a number ("number of bags", "how many",
+  "edad"), the result is only the number, and only one that the person said.
 - **Yes/No** (service): tells whether an answer is affirmative, negative or neither. Engines: local
-  LLM, word lists, Ollama, Hugging Face or OpenAI.
+  LLM, word lists, Ollama, Hugging Face or OpenAI. If the model doubts but the answer opens with a
+  bare "yes" or "no" ("No, not now."), that word decides.
 
 ## Requirements
 

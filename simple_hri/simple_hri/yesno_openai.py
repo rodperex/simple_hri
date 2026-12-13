@@ -62,7 +62,7 @@ class YesNoService(Node):
         )
 
         # YES, NO or UNKNOWN, as the other Yes/No backends
-        return prompts.parse_yesno(response.output_text)
+        return prompts.parse_yesno(response.output_text, text)
 
     def yesno_callback(self, sRequest, sResponse):
 

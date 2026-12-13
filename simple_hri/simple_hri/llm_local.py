@@ -105,7 +105,7 @@ class LLMLocal(Node):
         try:
             answer = self.chat(self.extract_prompt, self.extract_prompt.user(
                 interest=request.interest, text=request.text), 40)
-            result = prompts.clean_extracted(answer)
+            result = prompts.clean_extracted(answer, request.interest, request.text)
         except Exception as e:
             self.get_logger().error(f'❌ Local inference failed: {e}')
             result = f'ERROR: {e}'
@@ -123,7 +123,7 @@ class LLMLocal(Node):
         self.get_logger().info(f'🎯 Detecting yes/no in "{request.text}"')
         try:
             answer = self.chat(self.yesno_prompt, self.yesno_prompt.user(text=request.text), 5)
-            result = prompts.parse_yesno(answer)
+            result = prompts.parse_yesno(answer, request.text)
         except Exception as e:
             self.get_logger().error(f'❌ Local inference failed: {e}')
             result = f'ERROR: {e}'

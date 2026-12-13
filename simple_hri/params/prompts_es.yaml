@@ -22,6 +22,7 @@ extract:
     - En una misma frase puede haber valores de varias categorías: devuelve solo los de la categoría que te piden. Por ejemplo, en un pedido la bebida no es comida y el postre no es bebida.
     - Devuelve el valor completo: nombres compuestos ("María José"), bebidas o platos de varias palabras ("zumo de naranja", "coca cola", "arroz con pollo").
     - No incluyas adjetivos, colores, cantidades ni artículos que acompañan al valor ("fría", "roja", "un", "una"), salvo si la categoría es justo eso (por ejemplo, "color").
+    - Si la categoría es un número o una cantidad ("número de bolsas", "cuántos", "edad"), devuelve solo el número, escrito con cifras ("seis bolsas" -> 6).
     - Si hay varios valores, sepáralos con ';' sin espacios.
     - No añadas explicaciones, comillas ni texto extra.
     - Si la frase no contiene ningún valor de la categoría, devuelve exactamente: NONE
@@ -39,6 +40,8 @@ extract:
     Frase: "trae el mando negro del salón" | Categoría: habitación -> salón
     Frase: "busca mis gafas en el dormitorio y en el baño" | Categoría: habitación -> dormitorio;baño
     Frase: "llama a mi hermano" | Categoría: persona -> hermano
+    Frase: "perdón, seis bolsas" | Categoría: número de bolsas -> 6
+    Frase: "tengo setenta y dos años" | Categoría: edad -> 72
     Frase: "estoy muy cansado" | Categoría: comida -> NONE
   user: 'Frase: "{text}" | Categoría: {interest} ->'
 
